@@ -199,7 +199,7 @@ Built-in feature from Next.js:
 
 ### Requirements
 
-- Node.js 22.22.2+ within 22.x, or 24.15.0+ and pnpm
+- Node.js 26.13.0+ and pnpm. semantic-release 26 requires this minimum.
 
 ### Getting started
 
@@ -226,6 +226,8 @@ Open the application URL printed by Next.js. Next starts at port 3000 and tries 
 The launcher updates only `DATABASE_URL` in `.env.development.local`, preserving your other settings. While that session runs, `pnpm db:migrate`, `pnpm db:preview`, and `pnpm db:studio` use its database from another terminal. Remove any stale `DATABASE_URL` exported in your shell, since shell variables override env files. Migrations remain explicit.
 
 Use `pnpm db-server:file` to start only the local database. Playwright has a separate startup configuration and still uses its existing ports.
+
+PGlite 0.6 uses PostgreSQL 19. Existing `local.db` directories from PGlite 0.5 use PostgreSQL 18 and need a backup and logical export/restore before upgrading. Follow the [PGlite upgrade guide](https://pglite.dev/docs/upgrade) to export with the older version and restore into a fresh 0.6 instance. Keep the original directory for rollback. Older packages cannot read PostgreSQL 19 data directories.
 
 ### Set up authentication
 

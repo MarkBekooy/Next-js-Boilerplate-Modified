@@ -27,11 +27,10 @@ export async function onRequestError(
     const { getPostHogDistinctId, getPostHogServer } =
       await import("@/libs/posthog-server");
 
-    await getPostHogServer().captureExceptionImmediate(
-      error,
-      distinctId || getPostHogDistinctId(request.headers.cookie),
-      { $session_id: sessionId }
-    );
+    await getPostHogServer().captureExceptionImmediate(error, {
+      distinctId: distinctId || getPostHogDistinctId(request.headers.cookie),
+      properties: { $session_id: sessionId },
+    });
   });
 
   if (posthogCaptureError) {

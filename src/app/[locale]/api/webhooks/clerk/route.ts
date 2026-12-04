@@ -42,9 +42,12 @@ async function reportWebhookFailure({
   event: UserWebhookEvent;
 }) {
   const { error: posthogCaptureError } = await tryCatch(() =>
-    getPostHogServer().captureExceptionImmediate(error, event.data.id, {
-      source: "clerk_webhook",
-      operation: event.type,
+    getPostHogServer().captureExceptionImmediate(error, {
+      distinctId: event.data.id,
+      properties: {
+        source: "clerk_webhook",
+        operation: event.type,
+      },
     })
   );
 

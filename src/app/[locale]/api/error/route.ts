@@ -14,7 +14,9 @@ export async function GET() {
   });
 
   const { error: posthogCaptureError } = await tryCatch(() =>
-    posthog.captureExceptionImmediate(backendTestError, "test-user-123")
+    posthog.captureExceptionImmediate(backendTestError, {
+      distinctId: "test-user-123",
+    })
   );
 
   if (posthogCaptureError) {
