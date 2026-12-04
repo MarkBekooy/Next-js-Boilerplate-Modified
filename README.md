@@ -227,6 +227,8 @@ The launcher updates only `DATABASE_URL` in `.env.development.local`, preserving
 
 Use `pnpm db-server:file` to start only the local database. Playwright has a separate startup configuration and still uses its existing ports.
 
+PGlite 0.6 uses PostgreSQL 19. Existing `local.db` directories from PGlite 0.5 use PostgreSQL 18 and need a backup and logical export/restore before upgrading. Follow the [PGlite upgrade guide](https://pglite.dev/docs/upgrade) to export with the older version and restore into a fresh 0.6 instance. Keep the original directory for rollback. Older packages cannot read PostgreSQL 19 data directories.
+
 ### Set up authentication
 
 To get started, you will need to create a Clerk account at [Clerk.com](https://clerk.com?utm_source=github&utm_medium=sponsorship&utm_campaign=nextjs-boilerplate) and create a new application in the Clerk Dashboard. Once you have done that, copy the `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` values and add them to the `.env.local` file (not tracked by Git):

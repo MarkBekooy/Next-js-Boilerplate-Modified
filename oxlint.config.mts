@@ -150,6 +150,7 @@ export default defineConfig({
       { max: 100, skipBlankLines: true, skipComments: true },
     ],
     "no-inline-comments": "off",
+    "no-negated-condition": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -189,6 +190,7 @@ export default defineConfig({
     "shadcn/no-restyle": ["error", { allow: ["layout"] }],
     "shadcn/require-static-classes": "error",
     "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/consistent-type-imports": "error",
     "unicorn/filename-case": "off",
     "unicorn/prefer-export-from": "error",
   },
